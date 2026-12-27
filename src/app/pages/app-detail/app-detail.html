@@ -1,0 +1,142 @@
+@let a = app();
+
+<article class="sheet" [attr.aria-labelledby]="'title-' + a.slug">
+  <!-- Cabecera iluminada con el color de la app. -->
+  <div class="band">
+    <div class="band__inner">
+      <a class="back" routerLink="/" [queryParams]="filter.queryParams()" [fragment]="'app-' + a.slug">
+        <app-icon name="arrow-left" /> Todas las aplicaciones
+      </a>
+
+      <header class="head">
+        <img
+          class="head__icon"
+          [src]="icon()"
+          alt=""
+          width="192"
+          height="192"
+          [style.view-transition-name]="'icon-' + a.slug"
+        />
+        <div class="head__text">
+          <h1 [id]="'title-' + a.slug">{{ a.name }}</h1>
+          <p class="head__tagline">{{ a.tagline }}</p>
+          <p class="head__meta">
+            <span>{{ a.category }}</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>{{ platforms() }}</span>
+            <span class="dot" aria-hidden="true"></span>
+            <app-status-lamp [status]="a.status" />
+          </p>
+        </div>
+        <div class="head__actions">
+          @if (a.apk; as apk) {
+            <a class="brass-button" [href]="apk.url" rel="noopener">
+              <app-icon name="download" /> Descargar APK <span class="mono size">{{ apk.sizeMb }} MB</span>
+            </a>
+          }
+          @if (a.demoUrl) {
+            <a class="line-button" [href]="a.demoUrl" target="_blank" rel="noopener">
+              <app-icon name="external" /> Probar en la web
+            </a>
+          }
+          <a class="line-button" [href]="a.repo" target="_blank" rel="noopener">
+            <app-tech-logo name="github" /> Ver código
+          </a>
+          <button type="button" class="line-button" (click)="share()">
+            <app-icon [name]="shared() ? 'check' : 'share'" />
+            <span aria-live="polite">{{ shared() ? 'Enlace copiado' : 'Compartir' }}</span>
+          </button>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <app-shot-carousel class="gallery" [app]="a" />
+
+  <div class="info">
+    <section class="about" aria-labelledby="about-app">
+      <h2 id="about-app">Sobre esta app</h2>
+      <p class="lede">{{ a.description }}</p>
+      <h3>Qué hace</h3>
+      <ul class="features">
+        @for (f of a.features; track f) {
+          <li>{{ f }}</li>
+        }
+      </ul>
+    </section>
+
+    <aside class="facts" aria-labelledby="facts-title">
+      <h2 id="facts-title" class="facts__title">Información</h2>
+      <dl>
+        <div>
+          <dt>Estado</dt>
+          <dd>
+            <app-status-lamp [status]="a.status" />
+            <span class="hint">{{ hint() }}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>Plataformas</dt>
+          <dd>{{ platforms() }}</dd>
+        </div>
+        <div>
+          <dt>Tecnologías</dt>
+          <dd>
+            <ul class="pills" role="list">
+              @for (t of a.tech; track t) {
+                <li>{{ t }}</li>
+              }
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Código</dt>
+          <dd>
+            <a [href]="a.repo" target="_blank" rel="noopener">{{ a.repo.replace('https://', '') }}</a>
+          </dd>
+        </div>
+        @if (a.note) {
+          <div>
+            <dt>Antes de probarla</dt>
+            <dd>{{ a.note }}</dd>
+          </div>
+        }
+      </dl>
+    </aside>
+  </div>
+
+  <nav class="step" aria-label="Otras aplicaciones">
+    <a class="step__link" [routerLink]="['/apps', prev().slug]" rel="prev">
+      <app-icon name="chevron-left" />
+      <img [src]="iconPath(prev())" alt="" width="192" height="192" loading="lazy" decoding="async" />
+      <span><small>Anterior</small>{{ prev().name }}</span>
+    </a>
+    <a class="step__link step__link--next" [routerLink]="['/apps', next().slug]" rel="next">
+      <span><small>Siguiente</small>{{ next().name }}</span>
+      <img [src]="iconPath(next())" alt="" width="192" height="192" loading="lazy" decoding="async" />
+      <app-icon name="chevron-right" />
+    </a>
+  </nav>
+</article>
+
+<nav class="more" aria-labelledby="more-title">
+  <h2 id="more-title">Más aplicaciones</h2>
+  <ul role="list">
+    @for (o of others(); track o.slug) {
+      <li>
+        <a [routerLink]="['/apps', o.slug]">
+          <img
+            [src]="iconPath(o)"
+            alt=""
+            width="192"
+            height="192"
+            loading="lazy"
+            decoding="async"
+            [style.view-transition-name]="'icon-' + o.slug"
+          />
+          <span>{{ o.name }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

@@ -1,0 +1,285 @@
+/* Materiales de la vitrina: fieltro, latón, cartulina y vidrio. */
+:root {
+  --felt: #1f3b33;
+  --felt-2: #2b4c42;
+  --felt-deep: #0f1a16;
+  --felt-edge: #16302a;
+  --brass: #c9a45c;
+  --brass-hi: #ecd396;
+  --brass-lo: #8f6c2d;
+  --brass-ink: #4a3510;
+  --card: #e9ece4;
+  --card-2: #dfe3d8;
+  --ink: #12241d;
+  --ink-2: #3a4f45;
+  --on-felt: #e9ece4;
+  --on-felt-2: #b6c6bb;
+  --thread: #d8cfb4;
+  --lamp-on: #e39a2d;
+  --lamp-glow: rgba(255, 186, 80, 0.55);
+
+  --font-sans: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Red Hat Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --page: min(1240px, 100% - 2 * var(--gutter));
+  --rail-h: 3.5rem;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--rail-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--brass-lo) var(--felt-deep);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--on-felt);
+  background-color: var(--felt);
+  /* Fieltro: grano fino sobre el verde, con la luz de la vitrina arriba. */
+  background-image:
+    radial-gradient(120% 60% at 50% -10%, rgba(255, 232, 180, 0.1), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.12  0 0 0 0 0.09  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--felt) 0%, var(--felt-2) 55%, var(--felt) 100%);
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--felt-deep);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--felt-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--brass-hi), var(--brass-lo));
+  border-radius: 999px;
+  border: 3px solid var(--felt-deep);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.08;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass-hi);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: top 0.2s var(--ease-out);
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Botón de latón: una placa grabada con la acción. */
+.brass-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.25rem;
+  border: 0;
+  border-radius: 10px;
+  font: 650 1rem/1.1 var(--font-sans);
+  color: var(--brass-ink);
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 244, 214, 0.6);
+  background: var(--brass) url('/material/laton.webp') 0 18% / 900px auto;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.7),
+    inset 0 -2px 0 rgba(90, 64, 18, 0.35),
+    0 6px 14px -6px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    filter 0.25s var(--ease-out);
+}
+.brass-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.7),
+    inset 0 -2px 0 rgba(90, 64, 18, 0.35),
+    0 10px 20px -8px rgba(0, 0, 0, 0.65);
+}
+.brass-button:active {
+  transform: translateY(1px);
+}
+
+.line-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid rgba(233, 236, 228, 0.4);
+  background: rgba(15, 26, 22, 0.35);
+  color: var(--on-felt);
+  font: 600 1rem/1.1 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out);
+}
+.line-button:hover {
+  border-color: var(--brass);
+  background: rgba(15, 26, 22, 0.6);
+}
+
+.brass-button svg,
+.line-button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* La transición firma: el icono sale del estante y se vuelve la ficha. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Placa de latón grabada: nombre, contacto. El texto está hundido en el metal. */
+.plaque {
+  position: relative;
+  padding: clamp(1.4rem, 3.5vw, 2.4rem) clamp(1.6rem, 4.5vw, 3.2rem);
+  border-radius: 8px;
+  color: var(--brass-ink);
+  text-shadow: 0 1px 0 rgba(255, 244, 214, 0.55), 0 -1px 0 rgba(74, 53, 16, 0.25);
+  background: var(--brass) url('/material/laton.webp') center / cover;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.75),
+    inset 0 -2px 0 rgba(90, 64, 18, 0.4),
+    inset 0 0 0 1px rgba(110, 80, 25, 0.35),
+    0 18px 30px -16px rgba(0, 0, 0, 0.8),
+    0 3px 6px rgba(0, 0, 0, 0.35);
+}
+.plaque h1,
+.plaque h2 {
+  font-weight: 760;
+  font-stretch: 88%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.screw {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, transparent 44%, rgba(74, 53, 16, 0.65) 45% 55%, transparent 56%),
+    radial-gradient(circle at 35% 30%, #f4dfa8, #b8924a 60%, #7d5d22);
+  box-shadow: inset 0 0 0 1px rgba(74, 53, 16, 0.45), 0 1px 0 rgba(255, 244, 214, 0.5);
+}
+.screw--tl { top: 0.6rem; left: 0.6rem; }
+.screw--tr { top: 0.6rem; right: 0.6rem; }
+.screw--bl { bottom: 0.6rem; left: 0.6rem; }
+.screw--br { bottom: 0.6rem; right: 0.6rem; }
+
+/* Botón de línea sobre latón. */
+.line-button--brass {
+  color: var(--brass-ink);
+  border-color: rgba(74, 53, 16, 0.45);
+  background: rgba(255, 244, 214, 0.18);
+  text-shadow: none;
+}
+.line-button--brass:hover {
+  border-color: var(--brass-ink);
+  background: rgba(255, 244, 214, 0.35);
+}

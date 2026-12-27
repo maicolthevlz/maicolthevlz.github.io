@@ -1,0 +1,212 @@
+<!-- Letrero de madera: quién soy, en una franja corta. -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="sign">
+    <span class="hanger hanger--l" aria-hidden="true"></span>
+    <span class="hanger hanger--r" aria-hidden="true"></span>
+    <div class="sign__who">
+      <h1 id="hero-title" class="sign__name">{{ profile.name }}</h1>
+      <p class="sign__role">{{ profile.role }}</p>
+      <p class="sign__summary">{{ profile.summary }}</p>
+      <p class="sign__status">
+        <span class="avail"><span class="avail__lamp" aria-hidden="true"></span>{{ profile.availability }}</span>
+        <span class="place"><app-icon name="pin" />{{ profile.location }}</span>
+      </p>
+    </div>
+    <div class="sign__act">
+      <div class="sign__buttons">
+        <a class="brass-button" [href]="profile.cv" download>
+          <app-icon name="download" /> Hoja de vida
+        </a>
+        <a class="line-button line-button--wood" href="#contacto"> <app-icon name="mail" /> Contactar </a>
+      </div>
+      <div class="sign__links">
+        <a [href]="profile.github" target="_blank" rel="noopener" class="social">
+          <app-tech-logo name="github" /> github.com/{{ profile.githubHandle }}
+        </a>
+        @if (profile.linkedin) {
+          <a [href]="profile.linkedin" target="_blank" rel="noopener" class="social">LinkedIn</a>
+        }
+      </div>
+      <ul class="sign__tech mono" role="list" aria-label="Tecnologías principales">
+        @for (t of profile.mainTech; track t) {
+          <li>{{ t }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Tres apps destacadas, Scriptoria al frente. -->
+<section id="destacadas" class="block block--first" aria-labelledby="feat-title">
+  <h2 id="feat-title" class="block__title">Aplicaciones destacadas</h2>
+  <div class="featured">
+    @for (f of featured; track f.slug; let i = $index) {
+      <app-featured [class]="'featured__' + i" [app]="f.app" [pitch]="f.pitch" [shotIndex]="f.shot" [lead]="i === 0" />
+    }
+  </div>
+</section>
+
+<!-- El catálogo completo: una sola vitrina con filtros. -->
+<section id="aplicaciones" class="block" aria-labelledby="apps-title">
+  <div class="catalog__head">
+    <h2 id="apps-title" class="block__title">Todas mis aplicaciones</h2>
+    <p class="catalog__count mono" aria-live="polite">{{ resultText() }}</p>
+  </div>
+
+  <div class="filters">
+    <div class="filter" role="group" aria-labelledby="f-platform">
+      <span id="f-platform" class="filter__name">Plataforma</span>
+      @for (o of platformOptions; track o.value) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="filter.platform() === o.value"
+          (click)="setPlatform(o.value)"
+        >
+          {{ o.label }} <span class="chip__n mono" aria-hidden="true">{{ o.count }}</span>
+        </button>
+      }
+    </div>
+    <div class="filter" role="group" aria-labelledby="f-status">
+      <span id="f-status" class="filter__name">Estado</span>
+      @for (o of statusOptions; track o.value) {
+        <button type="button" class="chip" [attr.aria-pressed]="filter.status() === o.value" (click)="setStatus(o.value)">
+          {{ o.label }} <span class="chip__n mono" aria-hidden="true">{{ o.count }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="case">
+    @if (apps().length) {
+      <ul class="shelf" role="list">
+        @for (app of apps(); track app.slug; let i = $index) {
+          <li>
+            <app-piece [app]="app" [index]="i" />
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="empty">
+        <p>Ninguna aplicación cumple los dos filtros a la vez.</p>
+        <button type="button" class="line-button" (click)="resetFilters()">Ver todas</button>
+      </div>
+    }
+  </div>
+
+  <dl class="legend">
+    @for (l of legend; track l.status) {
+      <div>
+        <dt>
+          <span class="legend__lamp" [class]="'legend__lamp legend__lamp--' + l.status" aria-hidden="true"></span>
+          {{ l.label }}
+        </dt>
+        <dd>{{ l.hint }}</dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<!-- Experiencia y formación: dos cartelas. -->
+<section id="experiencia" class="block" aria-labelledby="exp-title">
+  <h2 id="exp-title" class="block__title">Experiencia</h2>
+  <div class="cards">
+    <article class="label-card label-card--job">
+      <span class="pin pin--l" aria-hidden="true"></span>
+      <span class="pin pin--r" aria-hidden="true"></span>
+      <h3 class="label-card__title">{{ experience.role }}</h3>
+      <p class="label-card__meta mono">{{ experience.company }} · {{ experience.period }}</p>
+      <p class="label-card__text">{{ experience.summary }}</p>
+      <ul class="pills" role="list" aria-label="Tecnologías principales">
+        @for (t of experience.tech; track t) {
+          <li>{{ t }}</li>
+        }
+      </ul>
+    </article>
+
+    <article class="label-card label-card--edu">
+      <span class="pin pin--l" aria-hidden="true"></span>
+      <span class="pin pin--r" aria-hidden="true"></span>
+      <h3 class="label-card__title label-card__title--small">Formación</h3>
+      <p class="edu">{{ education.title }}</p>
+      <p class="label-card__meta mono">{{ education.school }}, {{ education.city }} · {{ education.year }}</p>
+      <h4 class="courses__title">Cursos</h4>
+      <ul class="courses" role="list">
+        @for (c of education.courses; track c) {
+          <li>{{ c }}</li>
+        }
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- Tecnologías por área, con lo profesional marcado. -->
+<section id="tecnologias" class="block" aria-labelledby="tech-title">
+  <div class="tech__head">
+    <h2 id="tech-title" class="block__title">Tecnologías</h2>
+    <p class="tech__key">
+      <span class="pro-mark" aria-hidden="true"></span> Usada en Julius2Grow. Las demás, en mis propias aplicaciones.
+    </p>
+  </div>
+  <div class="tech">
+    @for (g of techGroups; track g.area) {
+      <div class="tech__group">
+        <h3>{{ g.area }}</h3>
+        <ul role="list">
+          @for (t of g.items; track t.name) {
+            <li class="tech__item" [class.tech__item--pro]="t.pro">
+              <app-tech-logo [name]="t.icon" />
+              <span>{{ t.name }}</span>
+              @if (t.pro) {
+                <span class="pro-mark" aria-hidden="true"></span>
+                <span class="visually-hidden">(usada en Julius2Grow)</span>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>
+
+<section id="sobre-mi" class="block about" aria-labelledby="about-title">
+  <h2 id="about-title" class="block__title">Sobre mí</h2>
+  <div class="about__text">
+    @for (p of about; track $index) {
+      <p>{{ p }}</p>
+    }
+  </div>
+</section>
+
+<!-- Contacto: placa de latón con las cuatro salidas. -->
+<section id="contacto" class="block contact" aria-labelledby="contact-title">
+  <div class="plaque plaque--contact">
+    <span class="screw screw--tl" aria-hidden="true"></span>
+    <span class="screw screw--tr" aria-hidden="true"></span>
+    <span class="screw screw--bl" aria-hidden="true"></span>
+    <span class="screw screw--br" aria-hidden="true"></span>
+    <div class="contact__text">
+      <h2 id="contact-title" class="contact__title">¿Hablamos?</h2>
+      <p>Estoy buscando trabajo como desarrollador. Escríbeme y te respondo.</p>
+      <a class="contact__email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    </div>
+    <div class="contact__actions">
+      <a class="line-button line-button--brass" [href]="'mailto:' + profile.email">
+        <app-icon name="mail" /> Escribir un correo
+      </a>
+      <button type="button" class="line-button line-button--brass" (click)="copyEmail()">
+        <app-icon [name]="copied() ? 'check' : 'copy'" />
+        <span aria-live="polite">{{ copied() ? 'Correo copiado' : 'Copiar correo' }}</span>
+      </button>
+      <a class="line-button line-button--brass" [href]="profile.github" target="_blank" rel="noopener">
+        <app-tech-logo name="github" /> GitHub
+      </a>
+      @if (profile.linkedin) {
+        <a class="line-button line-button--brass" [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      }
+      <a class="line-button line-button--brass" [href]="profile.cv" download>
+        <app-icon name="file" /> Hoja de vida (PDF)
+      </a>
+    </div>
+  </div>
+</section>
